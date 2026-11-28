@@ -30,7 +30,7 @@
 
 ## 🌐 Documentação
 
-- 📄 **Documentação do projeto**: [Clique aqui para acessar](README.md)
+- 📄 **Documentação em PDF**: [Clique aqui para acessar](documentacao/expo_frontend.pdf)
 
 ## 💻 Projeto
 
