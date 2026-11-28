@@ -1,100 +1,372 @@
-# NEXT — Gestão automotiva (Expo)
 
-Migração do front-end web Next.js para React Native com Expo. O Cloud Code original do Back4App é distribuído separadamente. Os dados do aplicativo são reais, vindos das funções desse backend; não há banco de dados simulado.
+<h1 align="center">Next</h1>
 
-## Executar
+<p align="center">
+  Projeto desenvolvido durante a disciplina de Programação Web e Mobile.
+</p>
 
-Pré-requisitos: Node.js 22.13.0 ou superior, npm e Expo Go compatível com **SDK 58** ou um emulador/build de desenvolvimento compatível.
+<p align="center">
+  <a href="#-documentação">Documentação</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
+  <a href="#-projeto">Projeto</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
+  <a href="#-tecnologias">Tecnologias</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
+  <a href="#️-funcionalidades">Funcionalidades</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
+  <a href="#-fluxo-do-sistema">Fluxo do Sistema</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
+  <a href="#️-arquitetura-c4-model">Arquitetura (C4 Model)</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
+  <a href="#-como-rodar-o-projeto">Como Rodar o Projeto</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
+  <a href="#-estrutura-da-documentação">Estrutura da Documentação</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
+  <a href="#-integrantes">Integrantes</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
+  <a href="#-licença">Licença</a>
+</p>
+
+<p align="center">
+  <img alt="License" src="https://img.shields.io/static/v1?label=license&message=MIT&color=49AA26&labelColor=000000">
+</p>
+
+<br>
+
+<p align="center">
+  <img alt="Logo Next" src="assets/images/logo-next.jpg" width="100%">
+</p>
+
+## 🌐 Documentação
+
+- 📄 **Documentação do projeto**: [Clique aqui para acessar](README.md)
+
+## 💻 Projeto
+
+A Next é um sistema desenvolvido para gerenciamento e venda de carros seminovos, criado com o objetivo de aplicar conceitos avançados de Análise e Projeto de Software em um cenário real.
+
+Originalmente desenvolvido com Next.js, o projeto foi adaptado para React Native com Expo, utilizando Expo Router para gerenciamento de rotas e Zustand para gerenciamento de estado global, mantendo a integração com o backend serverless (Cloud Code) hospedado no Back4App.
+
+Esta versão preserva as funcionalidades do sistema original e as boas práticas de desenvolvimento, organização e escalabilidade, oferecendo uma interface adaptada para dispositivos móveis e navegadores web.
+
+> [!IMPORTANT]
+> **Reutilização do Backend**
+>
+> O backend utilizado nesta versão é o mesmo da versão anterior em Next.js. Não foram necessárias modificações em sua implementação, pois as rotas da API, as Cloud Functions e as regras de negócio permaneceram as mesmas. Dessa forma, a migração para React Native com Expo ocorreu exclusivamente no frontend.
+
+## 🚀 Tecnologias
+
+Esse projeto foi desenvolvido com as seguintes tecnologias:
+
+- Expo (SDK 58)
+- Expo Router
+- React Native
+- React
+- JavaScript
+- Zustand
+- StyleSheet
+- AsyncStorage
+- Parse SDK
+- Back4App (Parse Server / Cloud Code)
+- MongoDB (gerenciado pelo Back4App)
+- Expo Go
+- VS Code
+- API Console (Back4App)
+- Git e GitHub
+
+## 🛠️ Funcionalidades
+
+- **Gestão de Inventário:** CRUD completo de veículos, permitindo cadastro, consulta, edição e exclusão, incluindo marca, modelo, ano, preço, tipo e status.
+
+- **Busca e Filtros:** Pesquisa de veículos e filtragem de acordo com os status disponíveis no sistema.
+
+- **Gestão de Reservas:** Reserva e cancelamento de reservas de veículos cadastrados no inventário.
+
+- **Módulo de Vendas:** Fluxo estruturado para o registro de transações, histórico de negociações e relacionamento entre vendas e veículos.
+
+- **Painel Administrativo:** Visualização rápida de indicadores de estoque, veículos disponíveis, reservados e vendidos.
+
+- **Gestão de Usuários:** Cadastro de contas, login, logout, listagem de usuários e controle de acesso às rotas da aplicação.
+
+- **Gerenciamento de Estado Global:** Controle da autenticação, dados, estados de carregamento e erros utilizando Zustand.
+
+- **Navegação:** Organização das telas e rotas utilizando Expo Router, com navegação por abas e rotas dinâmicas.
+
+- **Sobre e Equipe:** Tela de apresentação do projeto e páginas individuais dos integrantes da equipe.
+
+- **Interface Otimizada:** Interface desenvolvida com componentes reutilizáveis e StyleSheet, proporcionando uma experiência adaptada para dispositivos móveis.
+
+## 🧭 Fluxo do Sistema
+
+```mermaid
+flowchart LR
+
+A[Login / Cadastro] --> B[Home]
+B --> C[Cadastro de Veículo]
+C --> D[Entrada no Inventário]
+D --> E[Estoque Disponível]
+E --> F[Negociação / Reserva]
+F --> G[Venda Confirmada]
+G --> H[Atualização de Status: Vendido]
+H --> I[Atualização do Painel Administrativo]
+I --> J[Histórico de Vendas e Indicadores]
+```
+
+## 🏗️ Arquitetura (C4 Model)
+
+## Contexto do Sistema
+
+```mermaid
+flowchart LR
+
+E[Empresário/Funcionário] --> N[Next - Aplicativo Mobile]
+
+N --> DB[(Banco de Dados)]
+N --> P[Processo de Registro]
+N --> V[Visualização dos Dados]
+N --> A[Autenticação de Usuários]
+```
+
+## Containers
+
+```mermaid
+flowchart LR
+
+User[Usuário]
+
+Frontend[Frontend React Native / Expo]
+Router[Expo Router]
+State[Zustand]
+Backend[Cloud Code - Back4App]
+DB[(MongoDB)]
+
+User --> Frontend
+Frontend --> Router
+Frontend --> State
+Frontend -- Parse SDK / Cloud Functions --> Backend
+Backend --> DB
+```
+
+## Componentes
+
+```mermaid
+flowchart LR
+
+APP[Aplicativo Expo]
+
+Home[Home / Dashboard]
+Auth[Autenticação]
+Inventario[Gestão de Veículos]
+Negociacoes[Registro de Vendas]
+Usuarios[Gestão de Usuários]
+Sobre[Sobre e Equipe]
+
+State[Zustand]
+API[Parse SDK / Cloud Functions]
+DB[(MongoDB)]
+
+APP --> Home
+APP --> Auth
+APP --> Inventario
+APP --> Negociacoes
+APP --> Usuarios
+APP --> Sobre
+
+Home --> State
+Auth --> State
+Inventario --> State
+Negociacoes --> State
+Usuarios --> State
+
+State --> API
+API --> DB
+```
+
+## 📱 Como Rodar o Projeto
+
+### Pré-requisitos
+
+- Node.js 22.13.0 ou superior
+- npm
+- Git
+- Expo Go compatível com o SDK do projeto
+- Conta no Back4App com o backend configurado
+
+### Clonando o repositório
+
+```bash
+git clone https://github.com/C3NEXT/expo-frontend.git
+cd expo-frontend
+```
+
+### Instalando as dependências
 
 ```bash
 npm install
-npx expo install --fix
-npx expo-doctor
-npx expo start --clear --tunnel
 ```
 
-Escaneie o QR Code no Expo Go (celular e computador na mesma rede). Se a rede local impedir a conexão, tente `npx expo start --tunnel`. Para web, use `npm run web`. Para Android, use `npm run android` com emulador configurado; para iOS, `npm run ios` com simulador configurado em macOS. Se o Expo Go instalado não suportar o SDK 58, use uma versão/build compatível, consulte https://expo.dev/go ou atualize o projeto seguindo o guia de upgrade oficial. O SDK 58 utiliza React Native 0.88.1 e React 19.3.0.
+### Verificando as dependências
 
-### Back4App
+```bash
+npx expo install --fix
+npx expo-doctor
+```
 
-O `.env.local` foi migrado do front-end original, alterando os prefixos `NEXT_PUBLIC_` para `EXPO_PUBLIC_`. Contém somente configuração pública de cliente (Application ID, JavaScript Key e URL). Não publique Master Key ou credenciais privadas no app. O arquivo está no `.gitignore`.
+### Configurando o Back4App
 
-Se precisar trocar de instância, copie `.env.example` para `.env.local` e preencha os dados da sua aplicação em App Settings > Security & Keys, no Back4App. Reinicie o Expo após mudanças.
+Crie um arquivo `.env.local` na raiz do projeto, utilizando o arquivo `.env.example` como referência.
 
-```dotenv
+```env
 EXPO_PUBLIC_PARSE_APP_ID=seu_app_id
 EXPO_PUBLIC_PARSE_JS_KEY=sua_javascript_key
 EXPO_PUBLIC_PARSE_SERVER_URL=https://parseapi.back4app.com
 ```
 
-O servidor deve ter o Cloud Code de `main.js` do ZIP separado do back-end implantado. Se o projeto Back4App original já estiver funcionando com essas funções, não é necessário executar outro servidor local nem modificar o Cloud Code. O ZIP separado do back-end é uma cópia do código fornecido, não um servidor Node autônomo. Para outra instância, faça deploy do Cloud Code usando o painel do Back4App e configure as classes/permissões correspondentes.
+Preencha as variáveis com as informações da aplicação cadastrada no Back4App.
 
-## Estrutura
+O backend deve possuir as Cloud Functions do projeto implantadas e configuradas corretamente.
 
-`app/` (rotas), `src/` (componentes, serviços e estado), `assets/` (imagens), `tests/` (testes), `package.json` e `app.json` na raiz deste projeto. O back-end está no ZIP separado.
+### Executando o projeto
 
-## Requisitos atendidos no código
+```bash
+npx expo start --clear
+```
 
-| Requisito | Implementação |
-| --- | --- |
-| Expo Router | Rotas baseadas em arquivos, grupos de autenticação e navegação por abas |
-| Estado global | `authStore.js` e `dataStore.js` com Zustand; sessão, dados, carregamento e erros |
-| Home, Sobre e integrante | Home com indicadores reais; Sobre com cinco perfis dinâmicos, nomes e fotos originais |
-| Interação | TextInput, botões, filtros, seletores por status/pagamento, confirmação de exclusão |
-| CRUD completo | `Vehicle`: `createVehicle`, `listVehicles`, `updateVehicle`, `deleteVehicle` |
-| Exibição de outra entidade | `Sale` via `listSales` e `_User` via `listUsers` |
-| Relacionamento | `Sale.veiculo` é um ponteiro Parse para `Vehicle`, incluído no resultado de `listSales`; botão abre o veículo pelo ID |
-| Login, logout, signup | Parse.User.logIn, Parse.User.logOut e Cloud Function `registerUser`; restauração de sessão via armazenamento assíncrono no mobile |
-| Estilização | StyleSheet do React Native, paleta escura e vermelha e imagens do projeto original |
+Escaneie o QR Code gerado no terminal utilizando o Expo Go.
 
-### Contrato com o backend
+Caso ocorram problemas de conexão entre o computador e o dispositivo móvel, execute:
 
-| Operação | Chamada | Parâmetros |
-| --- | --- | --- |
-| Criar conta | `registerUser` | nome, email, senha |
-| Entrar/sair | SDK Parse.User | email (username), senha / sessão |
-| Listar veículos | `listVehicles` | nenhum (busca e filtro feitos no app) |
-| Criar veículo | `createVehicle` | marca, modelo, ano, preco, tipo, tipoPreco, status |
-| Editar veículo | `updateVehicle` | vehicleId e campos do formulário |
-| Excluir veículo | `deleteVehicle` | vehicleId |
-| Reservar | `reserveVehicle` | vehicleId |
-| Cancelar reserva | `cancelReservation` | vehicleId |
-| Registrar venda | `registerSale` | vehicleId, consultor, valorFinal |
-| Histórico | `listSales` | nenhum |
-| Usuários | `listUsers` | nenhum |
-| Indicadores | `dashboardStats` | nenhum |
+```bash
+npx expo start --clear --tunnel
+```
 
-O app usa a sessão atual do SDK nas Cloud Functions que exigem login. Não armazena senha no Zustand. O SDK guarda a sessão em AsyncStorage no dispositivo e no armazenamento padrão do SDK no navegador. Não se solicita cargo no cadastro: o padrão do backend é Consultor. O status Vendido é atribuído pelo registro de venda; a interface não permite excluir/editar veículos vendidos.
+### Executando no navegador
 
-## Roteiro de demonstração/teste manual
+```bash
+npm run web
+```
 
-Use uma instância de teste do Back4App para não alterar estoque real.
+### Executando no Android
 
-1. Abrir o aplicativo, cadastrar uma conta de teste e verificar se entra na Home. Sair e entrar novamente com a mesma conta.
-2. Abrir Veículos e cadastrar um veículo de teste com todos os campos válidos.
-3. Buscar pela marca e filtrar por Disponível. Abrir os detalhes, editar o preço e verificar a alteração.
-4. Reservar o veículo, verificar o filtro Reservado e cancelar a reserva.
-5. Excluir o veículo de teste e confirmar que desapareceu da lista. Isso conclui o CRUD.
-6. Criar outro veículo de teste e registrar uma venda. Conferir o status Vendido e abrir Vendas. O cartão exibe consultor, valor final e veículo relacionado; o botão navega até o veículo.
-7. Abrir Usuários e conferir a conta cadastrada; abrir Sobre e os cinco perfis dos integrantes.
-8. Verificar indicadores atualizados, fechar e reabrir o app para confirmar a restauração da sessão e fazer logout para verificar a proteção das rotas.
+```bash
+npm run android
+```
 
-Testes locais de funções puras (sem dependências externas):
+### Executando no iOS
+
+```bash
+npm run ios
+```
+
+### Executando os testes
 
 ```bash
 npm test
 ```
 
-## Limitações e decisões da migração
+## 📂 Estrutura do Projeto
 
-- O front-end original chamava `createUser`, `updateUserRole` e `deleteUser`, mas essas funções **não existem** no Cloud Code enviado. A tela Usuários lista usuários e o cadastro funciona via `registerUser`; não foram inventadas chamadas inexistentes para administrar usuários. Isso não impede o CRUD completo de Vehicle exigido.
-- O código original permite leitura pública de `listVehicles`, `listSales` e `dashboardStats` no servidor e algumas operações com Master Key são autorizadas apenas pela presença de sessão. O cadastro original também aceita parâmetro `role` e `listUsers` expõe e-mails a usuários autenticados. Essas regras foram preservadas para compatibilidade; a proteção de rotas do app não substitui regras de autorização do servidor. Para produção, revise CLPs, ACLs, validações de cargo no servidor, proteção de dados e consistência de vendas concorrentes, e considere armazenamento seguro de sessão no mobile. Não exponha uma Master Key no cliente.
-- O backend tem limites de 1000 registros por consulta; o app preserva esse contrato e usa filtro local sobre os veículos retornados. Não foi acrescentada paginação no servidor.
-- Não foi possível baixar dependências no ambiente de criação (falha de DNS no npm) nem executar um emulador ou testar a instância Back4App. Foram feitos testes unitários da validação/filtros e checagens estáticas de sintaxe e arquivos. Execute o roteiro acima para validar a integração real. Não há package-lock.json gerado nesta migração; `npm install` o cria.
-- Não foram incluídos números de matrícula dos integrantes na interface, pois não são necessários para o requisito da tela de equipe. As fotos e nomes vêm dos arquivos originais.
+```text
+expo-frontend/
+│
+├── app/
+│   ├── (auth)/
+│   │   ├── _layout.jsx
+│   │   ├── login.jsx
+│   │   └── signup.jsx
+│   │
+│   ├── (app)/
+│   │   ├── _layout.jsx
+│   │   └── (tabs)/
+│   │       ├── _layout.jsx
+│   │       ├── index.jsx
+│   │       ├── vendas.jsx
+│   │       ├── usuarios.jsx
+│   │       ├── veiculos/
+│   │       │   ├── _layout.jsx
+│   │       │   ├── index.jsx
+│   │       │   ├── novo.jsx
+│   │       │   └── [id]/
+│   │       │       ├── index.jsx
+│   │       │       ├── editar.jsx
+│   │       │       └── vender.jsx
+│   │       └── sobre/
+│   │           ├── _layout.jsx
+│   │           ├── index.jsx
+│   │           └── equipe/
+│   │               └── [id].jsx
+│   │
+│   ├── _layout.jsx
+│   └── +not-found.jsx
+│
+├── assets/
+│   ├── equipe/
+│   └── images/
+│
+├── src/
+│   ├── components/
+│   ├── constants/
+│   ├── services/
+│   ├── stores/
+│   └── utils/
+│
+├── tests/
+├── .env.example
+├── .gitignore
+├── app.json
+├── metro.config.js
+├── package.json
+├── package-lock.json
+├── LICENSE
+└── README.md
+```
 
-Referências: https://docs.expo.dev/router/installation/ • https://expo.dev/changelog/sdk-58 • https://docs.parseplatform.org/js/guide/
+- **app/:** Rotas e telas da aplicação utilizando Expo Router.
+- **assets/:** Imagens, identidade visual e fotos dos integrantes.
+- **components/:** Componentes reutilizáveis da interface.
+- **constants/:** Constantes, informações da equipe e configurações visuais.
+- **services/:** Integração com o Back4App e serviços da API.
+- **stores/:** Gerenciamento de estado global utilizando Zustand.
+- **utils/:** Funções auxiliares, validações e formatações.
+- **tests/:** Testes unitários da aplicação.
 
-## Atualização SDK 58
+## 👨‍💻 Integrantes
 
-Versões nativas alinhadas à lista oficial https://raw.githubusercontent.com/expo/expo/sdk-58/packages/expo/bundledNativeModules.json. Parse e Zustand atualizados. O registro npm não estava acessível no ambiente de preparação; a instalação, a resolução transitiva e o Expo Go não foram testados. Execute os comandos acima antes de testar no celular. O back-end existente deve ser mantido; confirme também a compatibilidade do Parse SDK 8 com a versão do Parse Server no Back4App.
+<table>
+<tr>
+<td align="center">
+<img src="assets/equipe/Emerson.png" width="120px;" alt="Foto do Emerson"/><br>
+<a href="https://www.linkedin.com/in/emerson-willian-19984630b/" target="_blank">
+<sub><b>Emerson Dias</b></sub><br>
+<sub><b>RA:00000854559</b></sub>
+</a>
+</td>
+
+<td align="center">
+<img src="assets/equipe/Clara.png" width="120px;" alt="Foto da Clara"/><br>
+<a href="https://www.linkedin.com/in/maria-clara-de-oliveira-barbosa-07457b364/" target="_blank">
+<sub><b>Maria Clara</b></sub><br>
+<sub><b>RA:00000855589</b></sub>
+</a>
+</td>
+
+<td align="center">
+<img src="assets/equipe/Marcela.png" width="120px;" alt="Foto da Marcela"/><br>
+<a href="https://www.linkedin.com/in/marcela-cristine-cantalice-santos-994309410/" target="_blank">
+<sub><b>Marcela Cantalice</b></sub><br>
+<sub><b>RA:00000853203</b></sub>
+</a>
+</td>
+
+<td align="center">
+<img src="assets/equipe/Marcos.png" width="120px;" alt="Foto do Marcos"/><br>
+<a href="https://www.linkedin.com/in/marcos-dalyson-9457373b3/" target="_blank">
+<sub><b>Marcos Dalyson</b></sub><br>
+<sub><b>RA:00000854567</b></sub>
+</a>
+</td>
+
+<td align="center">
+<img src="assets/equipe/Mateus.png" width="120px;" alt="Foto do Mateus"/><br>
+<a href="https://www.linkedin.com/in/mateus-oliveira-172492213" target="_blank">
+<sub><b>Mateus Oliveira</b></sub><br>
+<sub><b>RA:00000855658</b></sub>
+</a>
+</td>
+</tr>
+</table>
+
+## 📝 Licença
+
+Esse projeto está sob a licença MIT.
