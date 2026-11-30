@@ -13,7 +13,8 @@
   <a href="#-fluxo-do-sistema">Fluxo do Sistema</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
   <a href="#️-arquitetura-c4-model">Arquitetura (C4 Model)</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
   <a href="#-como-rodar-o-projeto">Como Rodar o Projeto</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
-  <a href="#-estrutura-da-documentação">Estrutura da Documentação</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
+  <a href="#-credenciais-de-acesso">Credenciais de Acesso</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
+  <a href="#-estrutura-do-projeto">Estrutura do Projeto</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
   <a href="#-integrantes">Integrantes</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
   <a href="#-licença">Licença</a>
 </p>
@@ -254,7 +255,18 @@ npm run ios
 ```bash
 npm test
 ```
+## 🔐 Credenciais de Acesso
 
+Para facilitar a avaliação e a utilização do sistema, foi disponibilizada uma conta de demonstração, permitindo o acesso à aplicação sem a necessidade de realizar um novo cadastro.
+
+| Credencial | Dados de acesso |
+|---|---|
+| **E-mail** | `usuario@gmail.com` |
+| **Senha** | `123456` |
+
+> [!NOTE]
+> Esta conta foi disponibilizada exclusivamente para fins de demonstração, testes e avaliação acadêmica do projeto.
+> 
 ## 📂 Estrutura do Projeto
 
 ```text
