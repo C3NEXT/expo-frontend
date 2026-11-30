@@ -1,3 +1,4 @@
+
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
@@ -6,29 +7,60 @@ import { colors as c } from '../constants/theme';
 export function Page({ children }) {
   return <SafeAreaView style={s.safe} edges={['top', 'left', 'right']}><ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={s.content}>{children}</ScrollView></SafeAreaView>;
 }
+
 export function Heading({ kicker, title, subtitle }) {
   return <View style={{ gap: 5 }}>{kicker && <Text style={s.kicker}>{kicker}</Text>}<Text accessibilityRole="header" style={s.title}>{title}</Text>{subtitle && <Text style={s.muted}>{subtitle}</Text>}</View>;
 }
-export function Txt({ children, muted = false, style }) { return <Text style={[muted ? s.muted : s.text, style]}>{children}</Text>; }
-export function Card({ children, style }) { return <View style={[s.card, style]}>{children}</View>; }
+
+export function Txt({ children, muted = false, style }) {
+  const base = muted ? s.muted : s.text;
+  const custom = StyleSheet.flatten(style) || {};
+  const fontSize = custom.fontSize ?? base.fontSize;
+  const lineHeight = custom.lineHeight ??
+    (custom.fontSize != null
+      ? Math.ceil(fontSize * 1.4)
+      : base.lineHeight);
+
+  return (
+    <Text style={[base, style, { lineHeight }]}>
+      {children}
+    </Text>
+  );
+}
+
+export function Card({ children, style }) {
+  return <View style={[s.card, style]}>{children}</View>;
+}
+
 export function Button({ title, onPress, icon, secondary = false, disabled = false, busy = false, style }) {
   return <Pressable accessibilityRole="button" accessibilityState={{ disabled: disabled || busy, busy }} disabled={disabled || busy} onPress={onPress} style={({ pressed }) => [s.button, secondary && s.secondary, (pressed || disabled || busy) && { opacity: 0.65 }, style]}>{busy ? <ActivityIndicator color={c.text} /> : <>{icon && <Ionicons name={icon} color={c.text} size={19} />}<Text style={s.buttonText}>{title}</Text></>}</Pressable>;
 }
+
 export function Field({ label, ...props }) {
   return <View style={{ gap: 6 }}><Text style={s.label}>{label}</Text><TextInput accessibilityLabel={label} placeholderTextColor={c.muted} style={s.input} {...props} /></View>;
 }
+
 export function Choices({ label, options, value, onChange, disabled = false }) {
   return <View style={{ gap: 8 }}>{label && <Text style={s.label}>{label}</Text>}<View style={s.wrap}>{options.map(option => <Pressable key={option} accessibilityRole="radio" accessibilityState={{ checked: value === option, disabled }} disabled={disabled} onPress={() => onChange(option)} style={[s.chip, value === option && s.chipActive]}><Text style={[s.chipText, value === option && { color: c.text }]}>{option}</Text></Pressable>)}</View></View>;
 }
+
 export function Status({ value }) {
   const color = value === 'Disponível' ? c.green : value === 'Reservado' ? c.amber : c.accent;
   return <View style={[s.status, { borderColor: color }]}><Text style={{ color, fontSize: 12, fontWeight: '700' }}>{value || 'Sem status'}</Text></View>;
 }
-export function ErrorMessage({ error }) { return error ? <Text accessibilityRole="alert" style={s.error}>{error}</Text> : null; }
+
+export function ErrorMessage({ error }) {
+  return error ? <Text accessibilityRole="alert" style={s.error}>{error}</Text> : null;
+}
+
 export function ResourceState({ state, empty, children }) {
   return <><ErrorMessage error={state.error} />{state.loading && <ActivityIndicator color={c.accent} />}{!state.loaded && state.error && <Button title="Tentar novamente" secondary onPress={state.refresh} />}{state.loaded && (empty ? <Card><Txt muted>{empty}</Txt></Card> : children)}</>;
 }
-export function Back({ onPress }) { return <Button title="Voltar" icon="arrow-back" secondary onPress={onPress} style={{ alignSelf: 'flex-start' }} />; }
+
+export function Back({ onPress }) {
+  return <Button title="Voltar" icon="arrow-back" secondary onPress={onPress} style={{ alignSelf: 'flex-start' }} />;
+}
+
 export const s = StyleSheet.create({
   safe: { flex: 1, backgroundColor: c.bg },
   content: { width: '100%', maxWidth: 760, alignSelf: 'center', padding: 20, paddingBottom: 36, gap: 16 },
